@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal Skincare Muka &amp; Badan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d10;
+      --bg-soft: #11151a;
+      --surface: #171c22;
+      --surface-strong: #20262e;
+      --border: #2c3440;
+      --text: #f2f5f2;
+      --muted: #aab4ad;
+      --subtle: #92a098;
+      --green: #92e6aa;
+      --green-deep: #173825;
+      --amber: #f0c46a;
+      --amber-deep: #3e2f13;
+      --rose: #ff9d90;
+      --rose-deep: #3d1f1e;
+      --blue: #9cc6ff;
+      --blue-deep: #142a44;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(146, 230, 170, 0.12), transparent 30rem),
+        radial-gradient(circle at 90% 10%, rgba(240, 196, 106, 0.11), transparent 24rem),
+        linear-gradient(180deg, #0b0d10 0%, #0f1115 48%, #0b0d10 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: 12px;
+      z-index: 10;
+      transform: translateY(-140%);
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      background: var(--green);
+      color: #08100b;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.4rem, 5vw, 5.2rem);
+      line-height: 0.98;
+      font-weight: 760;
+      letter-spacing: 0;
+      overflow-wrap: break-word;
+    }
+
+    .lede {
+      max-width: 690px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.4vw, 1.16rem);
+      overflow-wrap: break-word;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(146, 230, 170, 0.52);
+      background: var(--surface-strong);
+    }
+
+    .button:focus-visible,
+    .nav-inner a:focus-visible {
+      outline: 3px solid rgba(146, 230, 170, 0.62);
+      outline-offset: 3px;
+    }
+
+    .button.primary {
+      background: var(--green);
+      color: #08100b;
+      border-color: transparent;
+    }
+
+    .today-panel {
+      display: grid;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid rgba(146, 230, 170, 0.3);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(23, 56, 37, 0.84), rgba(23, 28, 34, 0.92));
+      box-shadow: var(--shadow);
+    }
+
+    .panel-label,
+    .section-label,
+    .mini-label {
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .today-title {
+      font-size: 1.45rem;
+      line-height: 1.18;
+      font-weight: 760;
+    }
+
+    .today-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .today-stack {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .today-stack li,
+    .routine-list li,
+    .compact-list li {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .today-stack li::before,
+    .routine-list li::before,
+    .compact-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(146, 230, 170, 0.12);
+    }
+
+    .info-ticker {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      margin: 0 0 18px;
+      border: 1px solid rgba(146, 230, 170, 0.22);
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(23, 56, 37, 0.74), rgba(23, 28, 34, 0.9));
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+    }
+
+    .info-ticker:focus-within {
+      outline: 3px solid rgba(146, 230, 170, 0.45);
+      outline-offset: 3px;
+    }
+
+    .ticker-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 16px;
+      border-right: 1px solid rgba(146, 230, 170, 0.18);
+      background: rgba(11, 13, 16, 0.34);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-viewport {
+      display: flex;
+      min-height: 52px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: max-content;
+      padding: 0 18px;
+      animation: ticker-slide 38s linear infinite;
+      will-change: transform;
+    }
+
+    .info-ticker:hover .ticker-track,
+    .info-ticker:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 720;
+      white-space: nowrap;
+    }
+
+    .ticker-item::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(146, 230, 170, 0.12);
+    }
+
+    .ticker-item strong {
+      color: var(--green);
+      font-weight: 850;
+    }
+
+    .ticker-note {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes ticker-slide {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .nav-strip {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin: 0 0 18px;
+      padding: 10px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(11, 13, 16, 0.86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+
+    .nav-inner a {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
+    .nav-inner a:hover,
+    .nav-inner a[aria-current="page"] {
+      border-color: var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-inner a[aria-current="page"] {
+      border-color: rgba(146, 230, 170, 0.42);
+      background: rgba(146, 230, 170, 0.1);
+    }
+
+    section {
+      padding: 46px 0;
+      scroll-margin-top: 82px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(280px, 0.25fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin-top: 8px;
+      font-size: clamp(1.8rem, 3.4vw, 3.25rem);
+      line-height: 1.05;
+      font-weight: 760;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 34rem;
+    }
+
+    .routine-panel,
+    .warning-band,
+    .layering-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(23, 28, 34, 0.84);
+      box-shadow: var(--shadow);
+    }
+
+    .routine-panel {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .routine-summary {
+      padding: 28px;
+      background: linear-gradient(150deg, rgba(20, 42, 68, 0.72), rgba(23, 28, 34, 0.92));
+      border-right: 1px solid var(--border);
+    }
+
+    .routine-summary h3,
+    .usage-card h3,
+    .day-card h3,
+    .rule-card h3 {
+      margin-top: 8px;
+      font-size: 1.22rem;
+      line-height: 1.2;
+      font-weight: 760;
+    }
+
+    .routine-list,
+    .compact-list {
+      display: grid;
+      gap: 11px;
+      padding: 0;
+      margin: 18px 0 0;
+      list-style: none;
+      color: var(--text);
+    }
+
+    .routine-steps {
+      display: grid;
+      gap: 0;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-row:last-child {
+      border-bottom: 0;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue-deep);
+      color: var(--blue);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .step-copy h4 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.28;
+      font-weight: 760;
+    }
+
+    .step-copy p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    #jadwal .section-head {
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    #jadwal h2 {
+      max-width: 780px;
+      font-size: clamp(1.75rem, 3vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .day-card {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      min-height: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(23, 28, 34, 0.82);
+    }
+
+    .day-card[data-type="acid"] {
+      border-color: rgba(240, 196, 106, 0.34);
+      background: linear-gradient(180deg, rgba(62, 47, 19, 0.45), rgba(23, 28, 34, 0.88));
+    }
+
+    .day-card[data-type="recovery"] {
+      border-color: rgba(156, 198, 255, 0.22);
+    }
+
+    .day-card[data-type="full"] {
+      border-color: rgba(255, 157, 144, 0.28);
+      background: linear-gradient(180deg, rgba(61, 31, 30, 0.32), rgba(23, 28, 34, 0.88));
+    }
+
+    .day-card[data-today="true"] {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px rgba(146, 230, 170, 0.08);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-name {
+      color: var(--text);
+      font-size: 1.18rem;
+      font-weight: 780;
+      line-height: 1.18;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--green-deep);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .today-marker {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #08100b;
+      font-size: 0.74rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .tag.acid {
+      background: var(--amber-deep);
+      color: var(--amber);
+    }
+
+    .tag.recovery {
+      background: var(--blue-deep);
+      color: var(--blue);
+    }
+
+    .tag.full {
+      background: var(--rose-deep);
+      color: var(--rose);
+    }
+
+    .day-block {
+      display: grid;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .day-block + .day-block {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+    }
+
+    .day-block strong {
+      color: var(--subtle);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .day-block ul {
+      display: grid;
+      gap: 7px;
+      padding: 0;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.42;
+      list-style: none;
+    }
+
+    .day-block li {
+      padding: 2px 0;
+    }
+
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .usage-card,
+    .rule-card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(23, 28, 34, 0.82);
+    }
+
+    .usage-card p,
+    .rule-card p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .usage-card.warning {
+      border-color: rgba(255, 157, 144, 0.32);
+      background: linear-gradient(180deg, rgba(61, 31, 30, 0.45), rgba(23, 28, 34, 0.88));
+    }
+
+    .warning-band {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+      gap: 24px;
+      padding: 28px;
+      border-color: rgba(255, 157, 144, 0.32);
+      background:
+        linear-gradient(135deg, rgba(61, 31, 30, 0.66), rgba(23, 28, 34, 0.9)),
+        var(--surface);
+    }
+
+    .warning-title {
+      margin-top: 8px;
+      font-size: clamp(1.45rem, 3vw, 2.35rem);
+      line-height: 1.08;
+      font-weight: 780;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rule-card {
+      padding: 18px;
+    }
+
+    .rule-card h3 {
+      font-size: 1rem;
+    }
+
+    .layering-panel {
+      padding: 20px;
+    }
+
+    .layer-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .layer-item {
+      min-height: 116px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+    }
+
+    .layer-index {
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .layer-name {
+      display: block;
+      margin-top: 12px;
+      font-size: 1rem;
+      font-weight: 760;
+      line-height: 1.22;
+    }
+
+    .body-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 14px;
+    }
+
+    .footer {
+      padding: 30px 0 54px;
+      color: var(--subtle);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 1080px) {
+      .rule-grid,
+      .layer-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .usage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-grid,
+      .section-head,
+      .routine-panel,
+      .warning-band,
+      .body-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .routine-summary {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .usage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-strip {
+        padding-inline: 12px;
+      }
+
+      .ticker-viewport {
+        mask-image: none;
+      }
+
+      .ticker-track {
+        animation-duration: 48s;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: calc(100vw - 24px);
+        max-width: 366px;
+        margin-left: 12px;
+        margin-right: auto;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 10vw, 2.45rem);
+        line-height: 1.06;
+      }
+
+      h2 {
+        font-size: clamp(1.55rem, 8vw, 2rem);
+      }
+
+      .hero {
+        padding-bottom: 28px;
+      }
+
+      section {
+        padding: 34px 0;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .info-ticker {
+        grid-template-columns: 1fr;
+        margin-bottom: 14px;
+      }
+
+      .ticker-label {
+        min-height: 38px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(146, 230, 170, 0.18);
+      }
+
+      .ticker-viewport {
+        min-height: 72px;
+      }
+
+      .ticker-track {
+        gap: 14px;
+        padding-inline: 14px;
+      }
+
+      .ticker-item {
+        flex: 0 0 calc(100vw - 96px);
+        max-width: 294px;
+        white-space: normal;
+        line-height: 1.35;
+      }
+
+      .today-panel,
+      .routine-summary,
+      .day-card,
+      .usage-card,
+      .rule-card,
+      .warning-band {
+        padding: 18px;
+      }
+
+      .step-row {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px;
+      }
+
+      .step-number {
+        width: 36px;
+        height: 36px;
+      }
+
+      .schedule-grid,
+      .rule-grid,
+      .layer-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .ticker-track {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#pagi">Lewati ke konten</a>
+  <main class="page" id="content">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Jadwal Skincare Muka &amp; Badan</h1>
+          <p class="lede">
+            Ringkasan pemakaian pagi, malam, dan body care dalam format yang mudah dicek.
+            Fokus utama: acid hanya di hari tertentu, recovery di hari lain, dan sunscreen selalu di pagi hari.
+          </p>
+          <div class="hero-actions" aria-label="Navigasi cepat">
+            <a class="button primary" href="#jadwal">Lihat jadwal harian</a>
+            <a class="button" href="#cara-pakai">Cara pakai</a>
+            <a class="button" href="#rules">Rule penting</a>
+          </div>
+        </div>
+
+        <aside class="today-panel" aria-labelledby="today-title">
+          <div>
+            <p class="panel-label">Prioritas hari ini</p>
+            <h2 class="today-title" id="today-title">Cek rutinitas malam sesuai hari</h2>
+            <p class="today-meta" id="today-meta">Jadwal otomatis mengikuti hari di perangkat.</p>
+          </div>
+          <ul class="today-stack" id="today-stack">
+            <li>Pagi: cleanser, snail serum, yuja gel cream, sunscreen.</li>
+            <li>Malam: lihat kartu hari ini di bagian jadwal.</li>
+            <li>Kalau kulit perih, merah, atau gatal, stop acid 2-3 hari.</li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <aside class="info-ticker" aria-labelledby="ticker-title">
+      <p class="ticker-note" id="ticker-title">
+        Informasi berjalan tentang alasan sunscreen dipakai pada jadwal skincare:
+        sunscreen wajib pagi karena acid night bisa membuat kulit lebih sensitif terhadap matahari;
+        sunscreen menjadi langkah terakhir pagi setelah serum dan cream;
+        perlindungan UV membantu mengurangi risiko kusam dan iritasi setelah AHA BHA PHA;
+        gunakan 2 jari untuk muka dan leher; reapply jika berkeringat, terkena air, atau berada di luar lama.
+      </p>
+      <span class="ticker-label" aria-hidden="true">Info sunscreen</span>
+      <div class="ticker-viewport" tabindex="0">
+        <div class="ticker-track" aria-hidden="true">
+          <span class="ticker-item"><strong>Sunscreen wajib pagi</strong> karena acid night bisa membuat kulit lebih sensitif terhadap matahari.</span>
+          <span class="ticker-item"><strong>Langkah terakhir pagi</strong> supaya serum dan cream terkunci sebelum perlindungan UV.</span>
+          <span class="ticker-item"><strong>Setelah AHA BHA PHA</strong> perlindungan UV membantu mengurangi risiko kusam dan iritasi.</span>
+          <span class="ticker-item"><strong>Gunakan 2 jari</strong> untuk muka dan leher, lalu tunggu 10-15 menit sebelum keluar.</span>
+          <span class="ticker-item"><strong>Reapply</strong> jika banyak berkeringat, terkena air, atau berada di luar lama.</span>
+          <span class="ticker-item"><strong>Sunscreen wajib pagi</strong> karena acid night bisa membuat kulit lebih sensitif terhadap matahari.</span>
+          <span class="ticker-item"><strong>Langkah terakhir pagi</strong> supaya serum dan cream terkunci sebelum perlindungan UV.</span>
+          <span class="ticker-item"><strong>Setelah AHA BHA PHA</strong> perlindungan UV membantu mengurangi risiko kusam dan iritasi.</span>
+          <span class="ticker-item"><strong>Gunakan 2 jari</strong> untuk muka dan leher, lalu tunggu 10-15 menit sebelum keluar.</span>
+          <span class="ticker-item"><strong>Reapply</strong> jika banyak berkeringat, terkena air, atau berada di luar lama.</span>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="nav-strip" aria-label="Bagian halaman">
+      <div class="nav-inner">
+        <a href="#pagi">Pagi</a>
+        <a href="#jadwal">Jadwal harian</a>
+        <a href="#cara-pakai">Cara pakai muka</a>
+        <a href="#body">Body care</a>
+        <a href="#rules">Rule penting</a>
+        <a href="#layering">Layering</a>
+      </div>
+    </nav>
+
+    <section id="pagi">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Pagi setelah mandi</p>
+          <h2>Rutinitas pagi dibuat konsisten dan ringan.</h2>
+        </div>
+        <p class="section-note">
+          Gunakan setiap pagi. Cetaphil hanya dipakai kalau kulit terasa kering,
+          sementara sunscreen tetap menjadi langkah terakhir.
+        </p>
+      </div>
+
+      <div class="routine-panel">
+        <div class="routine-summary">
+          <p class="mini-label">Urutan cepat</p>
+          <h3>Pagi: bersihkan, hidrasi, kunci dengan sunscreen.</h3>
+          <ul class="routine-list">
+            <li>Cleanser / cuci muka</li>
+            <li>Snail Truecica Serum</li>
+            <li>Yuja Niacin Gel Cream</li>
+            <li>Cetaphil jika kulit kering</li>
+            <li>Skintific Sunscreen</li>
+          </ul>
+        </div>
+
+        <div class="routine-steps" aria-label="Detail step pagi">
+          <article class="step-row">
+            <span class="step-number">01</span>
+            <div class="step-copy">
+              <h4>Cleanser / cuci muka</h4>
+              <p>Basahi muka, pijat pelan 20-30 detik, bilas bersih, lalu keringkan pelan menggunakan handuk.</p>
+            </div>
+          </article>
+          <article class="step-row">
+            <span class="step-number">02</span>
+            <div class="step-copy">
+              <h4>Snail Truecica Serum</h4>
+              <p>Ambil 2-3 tetes, totol ke pipi, dahi, dan dagu, lalu tepuk pelan sampai menyerap. Tunggu 30-60 detik.</p>
+            </div>
+          </article>
+          <article class="step-row">
+            <span class="step-number">03</span>
+            <div class="step-copy">
+              <h4>Yuja Niacin Gel Cream</h4>
+              <p>Ambil sebesar kacang, ratakan tipis ke seluruh muka dan leher. Jangan terlalu tebal.</p>
+            </div>
+          </article>
+          <article class="step-row">
+            <span class="step-number">04</span>
+            <div class="step-copy">
+              <h4>Cetaphil optional</h4>
+              <p>Pakai sedikit saja jika kulit terasa kering. Fokuskan di area yang memang butuh tambahan pelembap.</p>
+            </div>
+          </article>
+          <article class="step-row">
+            <span class="step-number">05</span>
+            <div class="step-copy">
+              <h4>Sunscreen</h4>
+              <p>Gunakan 2 jari penuh untuk muka dan leher. Tunggu 10-15 menit sebelum keluar rumah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="jadwal">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Jadwal harian</p>
+          <h2>Malam dibagi menjadi acid night dan recovery night.</h2>
+        </div>
+        <p class="section-note">
+          Senin, Rabu, dan Jumat adalah malam exfoliation. Hari lainnya fokus recovery supaya barrier kulit tetap aman.
+        </p>
+      </div>
+
+      <div class="schedule-grid" aria-label="Jadwal skincare harian">
+        <article class="day-card" data-day="1" data-type="acid">
+          <div class="day-top">
+            <span class="day-name">Senin</span>
+            <span class="tag acid">Acid</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>AHA BHA PHA Toner</li>
+              <li>Snail Serum</li>
+              <li>Beta Panthenol Cream</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>AHA BHA PHA Body Lotion</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day-card" data-day="2" data-type="recovery">
+          <div class="day-top">
+            <span class="day-name">Selasa</span>
+            <span class="tag recovery">Recovery</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>Snail Serum</li>
+              <li>Yuja Cream</li>
+              <li>Cetaphil</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>Cetaphil Moisturising Cream</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day-card" data-day="3" data-type="acid">
+          <div class="day-top">
+            <span class="day-name">Rabu</span>
+            <span class="tag acid">Acid</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>AHA BHA PHA Toner</li>
+              <li>Snail Serum</li>
+              <li>Beta Panthenol Cream</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>AHA BHA PHA Body Lotion</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day-card" data-day="4" data-type="recovery">
+          <div class="day-top">
+            <span class="day-name">Kamis</span>
+            <span class="tag recovery">Recovery</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>Snail Serum</li>
+              <li>Yuja Cream</li>
+              <li>Cetaphil</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>Cetaphil Moisturising Cream</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day-card" data-day="5" data-type="acid">
+          <div class="day-top">
+            <span class="day-name">Jumat</span>
+            <span class="tag acid">Acid</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>AHA BHA PHA Toner</li>
+              <li>Snail Serum</li>
+              <li>Beta Panthenol Cream</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>AHA BHA PHA Body Lotion</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day-card" data-day="6" data-type="recovery">
+          <div class="day-top">
+            <span class="day-name">Sabtu</span>
+            <span class="tag recovery">Recovery</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>Snail Serum</li>
+              <li>Yuja Cream</li>
+              <li>Cetaphil</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>Cetaphil Moisturising Cream</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day-card" data-day="0" data-type="full">
+          <div class="day-top">
+            <span class="day-name">Minggu</span>
+            <span class="tag full">Full recovery</span>
+          </div>
+          <div class="day-block">
+            <strong>Muka malam</strong>
+            <ul>
+              <li>Cleanser</li>
+              <li>Snail Serum</li>
+              <li>Beta Panthenol</li>
+              <li>Cetaphil</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <strong>Badan</strong>
+            <ul>
+              <li>Cetaphil Moisturising Cream</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cara-pakai">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Cara pakai muka</p>
+          <h2>Ikuti durasi tunggu supaya kulit tidak terasa berat.</h2>
+        </div>
+        <p class="section-note">
+          Acid night butuh jeda lebih panjang setelah toner. Recovery night cukup dibuat sederhana dan melembapkan.
+        </p>
+      </div>
+
+      <div class="usage-grid">
+        <article class="usage-card warning">
+          <p class="mini-label">Senin / Rabu / Jumat</p>
+          <h3>Malam exfoliation</h3>
+          <p>Cleanser, AHA BHA PHA Toner, Snail Truecica Serum, lalu Beta Panthenol Cream.</p>
+          <ul class="compact-list">
+            <li>Toner bisa dituang ke kapas atau telapak tangan.</li>
+            <li>Hindari area mata dan bibir.</li>
+            <li>Tunggu 5-10 menit sebelum serum.</li>
+          </ul>
+        </article>
+
+        <article class="usage-card">
+          <p class="mini-label">Selasa / Kamis / Sabtu</p>
+          <h3>Malam recovery</h3>
+          <p>Cleanser, Snail Serum, Yuja Cream, lalu Cetaphil. Tujuannya menjaga hidrasi dan barrier kulit.</p>
+          <ul class="compact-list">
+            <li>Layer dibuat tipis.</li>
+            <li>Cetaphil fokus untuk mengunci lembap.</li>
+            <li>Tidak perlu acid di malam recovery.</li>
+          </ul>
+        </article>
+
+        <article class="usage-card">
+          <p class="mini-label">Minggu</p>
+          <h3>Full recovery</h3>
+          <p>Cleanser, Snail Serum, Beta Panthenol, lalu Cetaphil. Pakai malam ini untuk menenangkan kulit.</p>
+          <ul class="compact-list">
+            <li>Prioritaskan calming dan repair barrier.</li>
+            <li>Jangan tambah acid kalau kulit sedang sensitif.</li>
+            <li>Gunakan produk secukupnya saja.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="body">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Body / bacne / lengan</p>
+          <h2>Body care dipakai setelah mandi malam.</h2>
+        </div>
+        <p class="section-note">
+          Acid body lotion fokus ke punggung, bahu, dan lengan. Di hari non-acid, pakai Cetaphil untuk melembapkan badan.
+        </p>
+      </div>
+
+      <div class="body-layout">
+        <article class="usage-card warning">
+          <p class="mini-label">Hari acid</p>
+          <h3>AHA BHA PHA Body Lotion</h3>
+          <p>Setelah badan dikeringkan, sisakan sedikit lembap pada kulit, lalu ratakan body lotion tipis saja.</p>
+          <ul class="compact-list">
+            <li>Fokus punggung, bahu, dan lengan.</li>
+            <li>Jangan digunakan pada kulit luka.</li>
+            <li>Jangan dipakai setelah mencukur.</li>
+          </ul>
+        </article>
+
+        <article class="usage-card">
+          <p class="mini-label">Hari non-acid</p>
+          <h3>Cetaphil Body</h3>
+          <p>Gunakan untuk melembapkan badan, terutama area yang kering dan kasar.</p>
+          <ul class="compact-list">
+            <li>Pakai setelah mandi malam.</li>
+            <li>Ratakan secukupnya, tidak perlu terlalu tebal.</li>
+            <li>Cocok untuk menjaga kulit tetap nyaman di hari recovery.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="warning-band">
+        <div>
+          <p class="section-label">Rule penting</p>
+          <h2 class="warning-title">Kalau kulit protes, hentikan acid dulu.</h2>
+        </div>
+        <ul class="compact-list">
+          <li>Kalau kulit gatal, perih, merah, atau terasa panas, stop acid 2-3 hari.</li>
+          <li>Jangan pakai acid terlalu tebal dan jangan layer acid terlalu banyak.</li>
+          <li>Jangan gosok muka atau badan terlalu keras.</li>
+          <li>Sunscreen wajib dipakai setiap pagi.</li>
+          <li>Konsisten lebih penting daripada menambah banyak produk.</li>
+        </ul>
+      </div>
+
+      <div class="rule-grid" style="margin-top: 14px;">
+        <article class="rule-card">
+          <p class="mini-label">Iritasi</p>
+          <h3>Stop acid</h3>
+          <p>Istirahatkan acid 2-3 hari jika muncul merah, perih, panas, atau gatal.</p>
+        </article>
+        <article class="rule-card">
+          <p class="mini-label">Takaran</p>
+          <h3>Tipis saja</h3>
+          <p>Produk terlalu tebal bisa membuat kulit terasa berat dan lebih mudah rewel.</p>
+        </article>
+        <article class="rule-card">
+          <p class="mini-label">Sunscreen</p>
+          <h3>Pagi wajib</h3>
+          <p>Selalu tutup rutinitas pagi dengan sunscreen, terutama setelah malam acid.</p>
+        </article>
+        <article class="rule-card">
+          <p class="mini-label">Gesekan</p>
+          <h3>Jangan keras</h3>
+          <p>Pijat dan keringkan kulit dengan lembut. Hindari menggosok berlebihan.</p>
+        </article>
+        <article class="rule-card">
+          <p class="mini-label">Fokus</p>
+          <h3>Konsisten</h3>
+          <p>Ikuti jadwal sederhana ini lebih dulu sebelum menambah produk baru.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="layering">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Urutan layering</p>
+          <h2>Dari tekstur paling ringan ke paling mengunci.</h2>
+        </div>
+        <p class="section-note">
+          Tidak semua langkah dipakai setiap waktu. Ikuti jadwal hariannya, lalu gunakan urutan ini sebagai patokan.
+        </p>
+      </div>
+
+      <div class="layering-panel">
+        <div class="layer-track" aria-label="Urutan layering skincare">
+          <div class="layer-item">
+            <span class="layer-index">01</span>
+            <span class="layer-name">Toner</span>
+          </div>
+          <div class="layer-item">
+            <span class="layer-index">02</span>
+            <span class="layer-name">Serum</span>
+          </div>
+          <div class="layer-item">
+            <span class="layer-index">03</span>
+            <span class="layer-name">Gel Cream</span>
+          </div>
+          <div class="layer-item">
+            <span class="layer-index">04</span>
+            <span class="layer-name">Repair Cream</span>
+          </div>
+          <div class="layer-item">
+            <span class="layer-index">05</span>
+            <span class="layer-name">Moisturizer</span>
+          </div>
+          <div class="layer-item">
+            <span class="layer-index">06</span>
+            <span class="layer-name">Sunscreen pagi terakhir</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Dibuat dari file jadwal dan cara pakai skincare di folder Documents. Gunakan sebagai panduan rutinitas pribadi, bukan pengganti saran dokter kulit.
+    </footer>
+  </main>
+
+  <script>
+    const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const today = new Date().getDay();
+    const todayCard = document.querySelector(`.day-card[data-day="${today}"]`);
+    const todayTitle = document.getElementById("today-title");
+    const todayMeta = document.getElementById("today-meta");
+    const todayStack = document.getElementById("today-stack");
+
+    if (todayCard && todayTitle && todayMeta && todayStack) {
+      todayCard.dataset.today = "true";
+      todayCard.setAttribute("aria-label", `Jadwal hari ini: ${todayCard.querySelector(".day-name")?.textContent || dayNames[today]}`);
+      const type = todayCard.dataset.type;
+      const typeLabel = type === "acid" ? "acid night" : type === "full" ? "full recovery" : "recovery night";
+      const dayBlocks = [...todayCard.querySelectorAll(".day-block")];
+      const faceItems = dayBlocks[0] ? [...dayBlocks[0].querySelectorAll("li")].map((item) => item.textContent.trim()) : [];
+      const bodyItems = dayBlocks[1] ? [...dayBlocks[1].querySelectorAll("li")].map((item) => item.textContent.trim()) : [];
+      const dayTop = todayCard.querySelector(".day-top");
+
+      if (dayTop && !dayTop.querySelector(".today-marker")) {
+        const marker = document.createElement("span");
+        marker.className = "today-marker";
+        marker.textContent = "Hari ini";
+        dayTop.append(marker);
+      }
+
+      todayTitle.textContent = `${dayNames[today]}: ${typeLabel}`;
+      todayMeta.textContent = type === "acid"
+        ? "Malam ini ada acid. Pakai tipis, beri jeda, dan jangan digosok keras."
+        : "Malam ini fokus recovery. Jaga rutinitas tetap sederhana dan melembapkan.";
+
+      todayStack.innerHTML = [
+        `Pagi: cleanser, snail serum, yuja gel cream, sunscreen.`,
+        `Muka malam: ${faceItems.join(", ")}.`,
+        `Badan: ${bodyItems.join(", ")}.`
+      ].map((text) => `<li>${text}</li>`).join("");
+    }
+
+    const navLinks = [...document.querySelectorAll(".nav-inner a[href^='#']")];
+    const sections = [...document.querySelectorAll("section[id]")];
+    let activeSectionHash = location.hash || "#pagi";
+    const getHashTarget = () => {
+      if (!location.hash) return null;
+      try {
+        return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      } catch {
+        return null;
+      }
+    };
+    const setActiveNav = (hash = activeSectionHash) => {
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === hash) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) {
+          activeSectionHash = `#${visible.target.id}`;
+          setActiveNav(activeSectionHash);
+        }
+      }, {
+        rootMargin: "-34% 0px -56% 0px",
+        threshold: [0.15, 0.4, 0.7]
+      });
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    window.addEventListener("hashchange", () => {
+      activeSectionHash = location.hash || activeSectionHash;
+      setActiveNav(activeSectionHash);
+    });
+    window.addEventListener("load", () => {
+      setActiveNav(activeSectionHash);
+      const target = getHashTarget();
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+      }
+    });
+  </script>
+</body>
+</html>
